@@ -1,7 +1,7 @@
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Bottle from "../Bottle/Bottle";
 import "./Bottles.css";
-import { addItemToLocalStorage } from "../../utilities/LocalStroage";
+import { addItemToLocalStorage, getStoredCart } from "../../utilities/LocalStorage";
 
 const Bottles = ({ bottlePromise }) => {
   const bottles = use(bottlePromise);
@@ -16,7 +16,27 @@ const Bottles = ({ bottlePromise }) => {
     // save the bottle in the local storage
     addItemToLocalStorage(bottle.id);
    }
-   
+
+  //  useEffect
+  
+  useEffect(()=>
+    {
+      const storedCartIds = getStoredCart();
+      // console.log(storedCartIds,bottles);
+
+      const storedCart = [];
+      for(const id of storedCartIds)
+      {
+          const cartBottle = bottles.find(bottle => bottle.id===id);
+          if(cartBottle)
+          {
+              storedCart.push(cartBottle);
+          }
+      }
+      setCart(storedCart);
+      
+    },[bottles])
+
   return (
     <div>
       <h2>Total Bottle : {bottles.length}</h2>
