@@ -1,0 +1,9 @@
+.cart-co img{
+width: 100px;
+
+}
+.cart-co
+{
+ display: flex;
+ gap: 10px;
+}
